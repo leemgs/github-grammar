@@ -21,6 +21,6 @@ If specified, these take place after the the after_script has run.
 Each of these steps can be targeted and customized using the .travis.yml file
 
 
-### Referencce
+### Reference
 * https://docs.travis-ci.com/user/customizing-the-build/
 * https://en.wikipedia.org/wiki/Travis_CI

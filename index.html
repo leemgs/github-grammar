@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>github-grammar — GitHub 기능을 평가하는 저장소</title>
+  <meta name="description" content="CI 예제(Travis/Jenkins/Azure Pipelines), GitHub 협업 템플릿, 문서, 사이트 상태 알림 스크립트를 담은 GitHub 기능 평가용 저장소입니다." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:title" content="github-grammar — GitHub 기능을 평가하는 저장소" />
+  <meta property="og:description" content="CI 예제, GitHub 협업 템플릿, 문서, 사이트 상태 알림 스크립트를 담은 평가용 저장소." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://leemgs.github.io/github-grammar/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚴</text></svg>" />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2fa;
+      --text: #14203a;
+      --muted: #5a6684;
+      --border: #dce3f0;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --green: #0f7a4a;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 10px 30px rgba(20, 32, 58, 0.08);
+      --radius: 16px;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #131c30;
+        --surface-2: #1b2742;
+        --text: #e8edf8;
+        --muted: #9aa7c4;
+        --border: #26334f;
+        --accent: #60a5fa;
+        --accent-2: #a78bfa;
+        --green: #34d399;
+        --code-bg: #060b16;
+        --code-text: #dbe4f5;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-size: 18px;
+    }
+    .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav a:hover { color: var(--accent); }
+    @media (max-width: 720px) { .nav { display: none; } }
+
+    /* hero */
+    .hero { padding: 72px 0 44px; }
+    .hero .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 5.4vw, 54px); line-height: 1.15; letter-spacing: -0.04em; margin: 0 0 16px; }
+    h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 0 26px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      background: var(--accent); color: #fff; border: 1px solid var(--accent);
+      transition: transform .15s, box-shadow .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 40%, transparent); }
+    .btn.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; }
+
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 34px 0 8px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .stat .num { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat .label { font-size: 13px; color: var(--muted); }
+    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* sections */
+    section.block { padding: 44px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); }
+    .section-head h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.03em; margin: 4px 0 6px; }
+    .section-head p { color: var(--muted); margin: 0; max-width: 640px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      transition: transform .18s, border-color .18s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .card .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--surface-2); margin-bottom: 12px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -0.01em; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; flex: 1; }
+    .card .more { font-size: 13px; font-weight: 700; text-decoration: none; }
+    .card .more:hover { text-decoration: underline; }
+    .card ul { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .card li { margin: 2px 0; }
+
+    /* script */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+    pre {
+      background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: 16px 18px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.6; margin: 0 0 14px;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .inline-code { background: var(--surface-2); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; }
+    .note { font-size: 13px; color: var(--muted); margin: 0; }
+    .script-notes { margin: 0 0 12px; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .script-notes li { margin: 5px 0; }
+    .warn { border-left: 3px solid var(--accent-2); padding-left: 12px; }
+
+    .links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .links { grid-template-columns: 1fr; } }
+    .links a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    .links small { color: var(--muted); font-weight: 400; }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">🚴</span>github-grammar</a>
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#overview">소개</a>
+        <a href="#contents">구성</a>
+        <a href="#script">상태 알림 스크립트</a>
+        <a href="#docs">문서</a>
+        <a href="https://github.com/leemgs/github-grammar" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="overview">
+      <span class="eyebrow">Sandbox · CI samples · GitHub practice</span>
+      <h1>GitHub 기능을 <span class="grad">평가하는 저장소</span></h1>
+      <p class="lede">
+        <strong>github-grammar</strong>는 이슈·풀 리퀘스트·라벨·릴리스·CODEOWNERS·CI·Pages 같은 GitHub 기능을
+        실제로 연습하고 검증하기 위한 샌드박스 저장소입니다. 여러 언어의 Travis CI 예제, Jenkins/Azure Pipelines
+        빌드 예제, 협업 템플릿, 문서와 함께 <strong>사이트 상태 알림 스크립트</strong>가 들어 있습니다.
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/leemgs/github-grammar" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+        <a class="btn secondary" href="#script">상태 알림 스크립트 보기</a>
+        <a class="btn secondary" href="https://github.com/leemgs/github-grammar/blob/master/Documentation/contributing.md" target="_blank" rel="noopener">기여 가이드 ↗</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num">16</div><div class="label">Travis CI 설정 예제</div></div>
+        <div class="stat"><div class="num">7</div><div class="label">개발 문서(가이드)</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">사이트 상태 알림 스크립트</div></div>
+        <div class="stat"><div class="num">v0.9.0</div><div class="label">버전 (VERSION_NUMBER)</div></div>
+      </div>
+    </section>
+
+    <section class="block" id="contents">
+      <div class="section-head">
+        <div class="eyebrow">What's inside</div>
+        <h2>저장소 구성</h2>
+        <p>디렉터리별로 무엇을 보여 주는지 정리했습니다. 각 카드의 링크로 GitHub에서 바로 볼 수 있습니다.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="ic" aria-hidden="true">🧪</div>
+          <h3>Travis CI 예제 (.travis/)</h3>
+          <p>C, C++, Python, Java, PHP, Ruby, Pascal, Bash, Android 등 19개 언어·도구별 Travis CI 설정과 공용 빌드 스크립트.</p>
+          <a class="more" href="https://github.com/leemgs/github-grammar/tree/master/.travis" target="_blank" rel="noopener">디렉터리 보기 ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">⚙️</div>
+          <h3>Jenkins · Azure Pipelines</h3>
+          <p>Jenkins 진입점(<code>build.sh</code>)과 Azure Pipelines 파이프라인 샘플, CMake 기반 빌드 설정.</p>
+          <a class="more" href="https://github.com/leemgs/github-grammar/blob/master/.azure-pipelines/azure-pipelines-gstreamer.yml" target="_blank" rel="noopener">파이프라인 예제 보기 ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">🐳</div>
+          <h3>Docker 컨테이너</h3>
+          <p>Ubuntu 16.04 기반 최소 CPU 컨테이너로 Caffe2를 빌드하는 Dockerfile 예제.</p>
+          <a class="more" href="https://github.com/leemgs/github-grammar/blob/master/docker/ubuntu-16.04-cpu-minimal/Dockerfile" target="_blank" rel="noopener">Dockerfile 보기 ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">🤝</div>
+          <h3>GitHub 협업 템플릿 (.github/)</h3>
+          <p>버그·기능·지원 이슈 템플릿, PR 템플릿, CODEOWNERS, 기여 가이드, 행동 강령, 릴리스 체크리스트.</p>
+          <a class="more" href="https://github.com/leemgs/github-grammar/tree/master/.github" target="_blank" rel="noopener">템플릿 보기 ↗</a>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">🔔</div>
+          <h3>사이트 상태 알림 스크립트</h3>
+          <p><code>script/site-down-notification.sh</code> — 여러 웹사이트를 점검하고, 응답이 없으면 메일로 알려 줍니다.</p>
+          <a class="more" href="#script">사용 방법 보기 ↓</a>
+        </article>
+
+        <article class="card">
+          <div class="ic" aria-hidden="true">🧰</div>
+          <h3>린터 · 에디터 설정</h3>
+          <p>Doxyfile, <code>.clang-format</code>, <code>.clang-tidy</code>, <code>.pylintrc</code>, <code>.vimrc</code> 샘플과 <code>test/</code> 픽스처.</p>
+          <a class="more" href="https://github.com/leemgs/github-grammar" target="_blank" rel="noopener">저장소 루트 보기 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="script">
+      <div class="section-head">
+        <div class="eyebrow">Script</div>
+        <h2>사이트 상태 알림 스크립트</h2>
+        <p><code>script/site-down-notification.sh</code>는 목록에 적은 웹사이트를 <code>curl</code>로 확인하고, 응답이 없으면 <code>mail</code> 또는 Gmail SMTP(<code>sendmail</code>)로 장애 메일을 보냅니다.</p>
+      </div>
+
+      <div class="panel">
+        <pre><code>git clone https://github.com/leemgs/github-grammar.git
+cd github-grammar
+
+# 1) 로컬 mail 명령 사용 (기본값)
+./script/site-down-notification.sh
+
+# 2) Gmail SMTP(sendmail) 사용 — 비밀번호는 환경변수로만 전달
+SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 \
+    ./script/site-down-notification.sh</code></pre>
+        <ul class="script-notes">
+          <li>스크립트 상단의 <span class="inline-code">websites</span>, <span class="inline-code">toemail</span> 값을 원하는 사이트·수신자로 바꿔 사용합니다.</li>
+          <li>환경변수: <span class="inline-code">USE_SENDMAIL</span>(1=Gmail SMTP, 0=로컬 mail), <span class="inline-code">SMTP_PASSWORD</span>(SMTP 사용 시 필수), <span class="inline-code">CURL_TIMEOUT</span>(초, 기본 10).</li>
+          <li>모든 사이트가 정상이면 종료 코드 <span class="inline-code">0</span>, 하나라도 응답이 없으면 <span class="inline-code">1</span>을 돌려주어 cron·CI에 연결할 수 있습니다.</li>
+        </ul>
+        <p class="note warn">🔐 SMTP 비밀번호는 저장소에 저장하지 않습니다. 환경변수 <code>SMTP_PASSWORD</code>로만 전달하세요.</p>
+        <p style="margin: 16px 0 0;"><a class="more" style="font-weight:700; text-decoration:none;" href="https://github.com/leemgs/github-grammar/blob/master/script/site-down-notification.sh" target="_blank" rel="noopener">스크립트 원문 보기 ↗</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="docs">
+      <div class="section-head">
+        <div class="eyebrow">Documentation</div>
+        <h2>개발 문서</h2>
+        <p><code>Documentation/</code> 폴더의 가이드는 GitHub에서 바로 읽을 수 있습니다.</p>
+      </div>
+      <ul class="links">
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/contributing.md" target="_blank" rel="noopener">기여하기 <span><small>contributing.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/coding-convention.md" target="_blank" rel="noopener">코딩 컨벤션 <span><small>coding-convention.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/how-to-write-good-commit-message.md" target="_blank" rel="noopener">좋은 커밋 메시지 쓰기 <span><small>how-to-write-good-commit-message.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/how-to-unit-testing.md" target="_blank" rel="noopener">유닛 테스트 방법 <span><small>how-to-unit-testing.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/codecov-travis.md" target="_blank" rel="noopener">Codecov + Travis 연동 <span><small>codecov-travis.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/doxygen-documentation.md" target="_blank" rel="noopener">Doxygen 문서화 <span><small>doxygen-documentation.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/blob/master/Documentation/how-to-archive-large-data.md" target="_blank" rel="noopener">대용량 데이터 보관 <span><small>how-to-archive-large-data.md</small> ↗</span></a></li>
+        <li><a href="https://github.com/leemgs/github-grammar/releases" target="_blank" rel="noopener">릴리스 노트 <span><small>Releases ↗</small></span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> leemgs · github-grammar (WTFPL · COPYING)</span>
+      <span><a href="https://leemgs.github.io/" target="_blank" rel="noopener">leemgs.github.io</a> · <a href="https://github.com/leemgs" target="_blank" rel="noopener">github.com/leemgs</a></span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

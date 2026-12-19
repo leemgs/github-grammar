@@ -1,5 +1,61 @@
-# leemgs
+# leemgs / github-grammar
 
-Automatically exported from code.google.com/p/leemgs
+> 🚴 A sandbox repository for exercising and evaluating GitHub features —
+> CI examples, templates, documentation and a small site-health notification script.
 
-This repository is created to test the functions of github.com.
+🌐 **Landing page (GitHub Pages):** <https://leemgs.github.io/github-grammar/>
+
+Originally exported from `code.google.com/p/leemgs`, this repository is kept as a
+playground for testing GitHub functions (issues, pull requests, labels, releases,
+CODEOWNERS, CI services, pages and notifications).
+
+## What is inside
+
+| Path | What it demonstrates |
+| --- | --- |
+| `.travis/` | 19 Travis CI configuration samples (C, C++, Python, Java, PHP, Ruby, Pascal, Bash, Android) and a shared `build.sh` |
+| `.jenkins/build.sh` | Jenkins-style build entry point (CMake configure/build) |
+| `.azure-pipelines/` | Azure Pipelines sample (`azure-pipelines-gstreamer.yml`) |
+| `docker/ubuntu-16.04-cpu-minimal/` | Minimal Ubuntu 16.04 CPU container that builds Caffe2 |
+| `Documentation/` | Contributor guides: coding convention, commit messages, codecov/Travis, doxygen, unit testing, archiving large data |
+| `.github/` | Issue templates (bug / feature / support), PR template, CODEOWNERS, contributing guide, release notes checklist |
+| `script/site-down-notification.sh` | Bash script that checks whether web sites are up and emails a notification when one is down |
+| `test/` | Small text fixtures (`test1.txt` – `test4.txt`) used for commit / release practice |
+| `Doxyfile`, `.clang-format`, `.clang-tidy`, `.pylintrc`, `.vimrc` | Editor and linter configuration samples |
+
+## Quick start
+
+```bash
+git clone https://github.com/leemgs/github-grammar.git
+cd github-grammar
+```
+
+### Site-down notification script
+
+```bash
+# 1) local mail command (default)
+./script/site-down-notification.sh
+
+# 2) Gmail SMTP through sendmail (ssmtp) — password comes from the environment
+SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 ./script/site-down-notification.sh
+```
+
+- Edit the `websites` / `toemail` values at the top of the script to check other sites.
+- Optional environment variables: `USE_SENDMAIL` (`1` = Gmail SMTP, `0` = local `mail`),
+  `SMTP_PASSWORD` (required when `USE_SENDMAIL=1`), `CURL_TIMEOUT` (seconds, default `10`).
+- Exit code is `0` when every site is up and `1` when at least one site is down, so it can
+  be wired directly into cron or a CI job.
+- ⚠️ The SMTP password is never stored in the repository — only read from the environment.
+
+> 마지막 줄: 이 스크립트는 웹사이트가 응답하지 않을 때 메일로 알려 주며, 비밀번호는 환경변수
+> `SMTP_PASSWORD`로만 받습니다.
+
+## Related
+
+- Landing page: <https://leemgs.github.io/github-grammar/>
+- GitHub profile: <https://github.com/leemgs>
+- Homepage: <https://leemgs.github.io/>
+
+## License
+
+`COPYING` — WTFPL, Version 2 (see the file for the full text).
