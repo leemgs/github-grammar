@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="github-grammar logo" width="100%">
+</p>
+
 # leemgs / github-grammar
 
 > 🚴 A sandbox repository for exercising and evaluating GitHub features —
