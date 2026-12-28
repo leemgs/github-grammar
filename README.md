@@ -18,7 +18,7 @@ CODEOWNERS, CI services, pages and notifications).
 | Path | What it demonstrates |
 | --- | --- |
 | `.travis/` | 19 Travis CI configuration samples (C, C++, Python, Java, PHP, Ruby, Pascal, Bash, Android) and a shared `build.sh` |
-| `.jenkins/build.sh` | Jenkins-style build entry point (CMake configure/build) |
+| `.jenkins/build.sh` | Jenkins-style build entry point (CMake configure/build, `BUILD_ENVIRONMENT` selects MKL/CUDA/Android) |
 | `.azure-pipelines/` | Azure Pipelines sample (`azure-pipelines-gstreamer.yml`) |
 | `docker/ubuntu-16.04-cpu-minimal/` | Minimal Ubuntu 16.04 CPU container that builds Caffe2 |
 | `Documentation/` | Contributor guides: coding convention, commit messages, codecov/Travis, doxygen, unit testing, archiving large data |
@@ -26,6 +26,14 @@ CODEOWNERS, CI services, pages and notifications).
 | `script/site-down-notification.sh` | Bash script that checks whether web sites are up and emails a notification when one is down |
 | `test/` | Small text fixtures (`test1.txt` – `test4.txt`) used for commit / release practice |
 | `Doxyfile`, `.clang-format`, `.clang-tidy`, `.pylintrc`, `.vimrc` | Editor and linter configuration samples |
+| `.gitattributes`, `.gitignore` | Line-ending / binary / diff attributes and ignore rules |
+| `index.html`, `_config.yml` | GitHub Pages landing page (Jekyll theme `jekyll-theme-slate`) |
+| `CODE_OWNERS.txt`, `VERSION_NUMBER` | Maintainer list and the version string (`0.9.0`) |
+
+The CI samples (`.travis/build.sh`, `.jenkins/build.sh`, the Docker file) were taken from a
+Caffe2-style project layout: they call `scripts/build_android.sh`, `scripts/build_ios.sh`
+and `scripts/get_python_cmake_flags.py`, which are **not** part of this repository, so they
+are references rather than runnable builds here.
 
 ## Quick start
 
@@ -53,6 +61,16 @@ SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 ./script/site-down-notifi
 
 > 마지막 줄: 이 스크립트는 웹사이트가 응답하지 않을 때 메일로 알려 주며, 비밀번호는 환경변수
 > `SMTP_PASSWORD`로만 받습니다.
+
+## Checking the repository
+
+There is no build or unit-test suite. Syntax/format checks that work offline:
+
+```bash
+bash -n script/site-down-notification.sh
+bash -n .travis/build.sh && bash -n .jenkins/build.sh
+python3 -c "import yaml,sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" .travis/.travis-*.yml .azure-pipelines/*.yml
+```
 
 ## Related
 
