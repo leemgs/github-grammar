@@ -23,7 +23,7 @@
 *.php text=auto
 *.rb text=auto
 *.java text=auto
-.cs text=auto diff=csharp
+*.cs text=auto diff=csharp
 *.html text=auto
 *.htm text=auto
 *.css text=auto
