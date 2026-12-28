@@ -17,7 +17,7 @@ CODEOWNERS, CI services, pages and notifications).
 
 | Path | What it demonstrates |
 | --- | --- |
-| `.travis/` | 19 Travis CI configuration samples (C, C++, Python, Java, PHP, Ruby, Pascal, Bash, Android) and a shared `build.sh` |
+| `.travis/` | 19 historical Travis CI configuration samples (C, C++, Python, Java, PHP, Ruby, Pascal, Bash, Android) and a shared `build.sh` |
 | `.jenkins/build.sh` | Jenkins-style build entry point (CMake configure/build, `BUILD_ENVIRONMENT` selects MKL/CUDA/Android) |
 | `.azure-pipelines/` | Azure Pipelines sample (`azure-pipelines-gstreamer.yml`) |
 | `docker/ubuntu-16.04-cpu-minimal/` | Minimal Ubuntu 16.04 CPU container that builds Caffe2 |
@@ -46,13 +46,13 @@ cd github-grammar
 
 ```bash
 # 1) local mail command (default)
-./script/site-down-notification.sh
+bash script/site-down-notification.sh
 
 # 2) Gmail SMTP through sendmail (ssmtp) — password comes from the environment
-SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 ./script/site-down-notification.sh
+SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 bash script/site-down-notification.sh
 ```
 
-- Edit the `websites` / `toemail` values at the top of the script to check other sites.
+- Edit the `websites` / `toemail` values at the top of the script before running it. It performs live HTTP checks and can send real email; use the offline checks below when reviewing the repository.
 - Optional environment variables: `USE_SENDMAIL` (`1` = Gmail SMTP, `0` = local `mail`),
   `SMTP_PASSWORD` (required when `USE_SENDMAIL=1`), `CURL_TIMEOUT` (seconds, default `10`).
 - Exit code is `0` when every site is up and `1` when at least one site is down, so it can
@@ -69,6 +69,9 @@ There is no build or unit-test suite. Syntax/format checks that work offline:
 ```bash
 bash -n script/site-down-notification.sh
 bash -n .travis/build.sh && bash -n .jenkins/build.sh
+# Verify the example Git file attributes without creating any files
+git check-attr diff -- example.cs
+git check-attr merge -- example.sln example.csproj example.vcxproj
 python3 -c "import yaml,sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" .travis/.travis-*.yml .azure-pipelines/*.yml
 ```
 

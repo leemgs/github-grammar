@@ -259,13 +259,13 @@
 cd github-grammar
 
 # 1) 로컬 mail 명령 사용 (기본값)
-./script/site-down-notification.sh
+bash script/site-down-notification.sh
 
 # 2) Gmail SMTP(sendmail) 사용 — 비밀번호는 환경변수로만 전달
 SMTP_PASSWORD='your-gmail-app-password' USE_SENDMAIL=1 \
-    ./script/site-down-notification.sh</code></pre>
+    bash script/site-down-notification.sh</code></pre>
         <ul class="script-notes">
-          <li>스크립트 상단의 <span class="inline-code">websites</span>, <span class="inline-code">toemail</span> 값을 원하는 사이트·수신자로 바꿔 사용합니다.</li>
+          <li>스크립트 상단의 <span class="inline-code">websites</span>, <span class="inline-code">toemail</span> 값을 원하는 사이트·수신자로 바꾼 뒤 실행합니다. 실제 HTTP 확인 및 메일 발송이 이루어집니다.</li>
           <li>환경변수: <span class="inline-code">USE_SENDMAIL</span>(1=Gmail SMTP, 0=로컬 mail), <span class="inline-code">SMTP_PASSWORD</span>(SMTP 사용 시 필수), <span class="inline-code">CURL_TIMEOUT</span>(초, 기본 10).</li>
           <li>모든 사이트가 정상이면 종료 코드 <span class="inline-code">0</span>, 하나라도 응답이 없으면 <span class="inline-code">1</span>을 돌려주어 cron·CI에 연결할 수 있습니다.</li>
         </ul>
